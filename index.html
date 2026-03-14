@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新学期课程介绍</title>
+    <style>
+        /* 基础样式重置，消除浏览器默认样式差异 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", "Comic Sans MS", Arial, sans-serif;
+        }
+
+        /* 页面整体背景和排版 */
+        body {
+            background-color: #fdf6e3;
+            line-height: 1.8;
+            color: #333;
+            padding: 10px;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, #ffebf0 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, #e6f7ff 0%, transparent 20%);
+        }
+
+        /* 页面容器，优化阴影和过渡效果 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 3px dashed #ffb6c1;
+        }
+
+        /* 标题样式优化，增强层次感 */
+        h1 {
+            text-align: center;
+            color: #ff6b8b;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffb6c1;
+            font-size: 28px;
+            letter-spacing: 1px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1::after {
+            content: '✨';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+        }
+
+        h2 {
+            color: #74b9ff;
+            margin: 25px 0 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h2::before {
+            font-size: 22px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        /* 课程卡片样式升级，增强立体感和交互 */
+        .course-card {
+            background-color: #fffafc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 6px solid #a8e6cf;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd1dc 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card p {
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .course-card p::before {
+            content: '🌟';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        /* 图片美化样式（手机自适应核心优化） */
+        .image-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 单张图片样式：手机自适应，不截断、不变形 */
+        .oj-step-img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: #f5f7fa;
+            border: 3px solid #ffd1dc;
+        }
+
+        /* 鼠标悬浮效果优化 */
+        .oj-step-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+            border-color: #74b9ff;
+        }
+
+        /* 寄语卡片特殊样式，突出温馨感 */
+        .course-card:last-child {
+            border-left-color: #ff6b8b;
+            background: linear-gradient(to right, #fff5f7, #fffafc);
+        }
+
+        .course-card:last-child h2 {
+            color: #ff6b8b;
+        }
+
+        .course-card:last-child h2::before {
+            content: '💌';
+        }
+
+        /* 小动画效果 */
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        /* 页脚样式升级 */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb6c1;
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 响应式适配：小屏幕（手机）专用优化 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                border-width: 2px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .course-card {
+                padding: 15px;
+            }
+
+            .image-group {
+                gap: 10px;
+            }
+        }
+
+        /* 超小屏幕（如小屏手机）进一步优化 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .course-card p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>老师新课前的唠叨环节 ✨</h1>
+
+        <div class="course-card">
+            <h2>一、认识OJ是什么 🖥️</h2>
+            <p>OJ是咱们新学期做练习题的地方哦，在新学期开始之前，是咱们一定要学会如何进入OJ刷题，每次课后当天务必完成课后练习</p>
+            <div class="image-group">
+                <img src="images/进入方式一.png" alt="进入方式一" class="oj-step-img">
+                <img src="images/进入方式二.png" alt="进入方式二" class="oj-step-img">
+                <img src="images/进入方式三.png" alt="进入方式三" class="oj-step-img">
+                <img src="images/ipad.png" alt="ipad" class="oj-step-img">
+                <img src="images/记得登录.png" alt="记得登录" class="oj-step-img">
+            </div>
+        </div>
+        
+
+        <div class="course-card">
+            <h2>二、学习要求与温馨提示 💡</h2>
+            <p>1. 按时上课，不迟到、缺勤需提前向老师请假；</p>
+            <p>2. 认真完成课后作业</p>
+            <p>3. 遇到学习问题可及时找老师沟通；</p>
+        </div>
+
+        <div class="footer">
+            <p>新学期，新起点，希望大家新的一年学有所成，收获满满！🎈</p>
+        </div>
+    </div>
+</body>
+</html>
